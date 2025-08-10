@@ -53,6 +53,8 @@ func handler(w http.ResponseWriter, r *http.Request) {
 
 	}else{
 		//fmt.Fprintf(w, "oi", r.URL.Path[1:]);
+		fs := http.FileServer(http.Dir("../web_page"))
+		http.StripPrefix("/", fs).ServeHTTP(w, r)
 	}
 }
 
