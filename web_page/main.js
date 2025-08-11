@@ -2,7 +2,7 @@ function click_send(){
     data = document.getElementById("inp1").value;
     console.log(data);
 
-    fetch("http://localhost:5556/add/"+data).then(response => {
+    fetch("https://sl.azuminha.com/add/"+encodeURIComponent(data)).then(response => {
         if (!response.ok) {
           throw new Error('Network response was not ok');
         }
@@ -10,7 +10,7 @@ function click_send(){
     }).then(result => {
         console.log(result);
         const res = document.createElement("p");
-        res.textContent = data + " => " + "localhost:5556/" + result;
+        res.textContent = data + " => " + "sl.azuminha.com/" + result;
         document.body.appendChild(res);
     })
     return 10 * 3;

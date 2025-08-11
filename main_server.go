@@ -50,13 +50,13 @@ func gen_hash(url string) string{
 }
 
 func correct_url(url string) string {
-	if(len(url) <= 7) {
-		return "https://" + url;
+	if(url[:7] == "https:/") {
+		return "https://" + url[7:];
 	}
-	if(url[:8] != "https://") {
-		return "https://" + url;
+	if(url[:6] == "http:/") {
+		return "http://" + url[:6];
 	}
-	return url;
+	return "https://" + url;
 }
 
 func add_url(url string) string{
