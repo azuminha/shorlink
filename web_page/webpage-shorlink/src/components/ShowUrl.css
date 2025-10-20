@@ -1,0 +1,9 @@
+p {
+  color: #ebdbb2;
+  font-size: 24px;
+}
+
+p:hover {
+  color: #83a598;
+  cursor: pointer;
+}
